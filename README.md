@@ -1,10 +1,22 @@
 ![Waypoint JavaScript engine · component 10 · 0.5.0 · Script source → Boa execution → Value or error](media/route.svg)
 
-[Waypoint Browser](https://github.com/pramit-maity/waypoint-browser)  ·  [Where this fits](https://github.com/pramit-maity/waypoint-browser/tree/v0.5.0/components/browser-js)  ·  [Source](src/engine.rs)  ·  [Try it](#try-it)
+[Waypoint Browser](https://github.com/pramit-maity/waypoint-browser)  ·  [Where this fits](https://github.com/pramit-maity/waypoint-browser/tree/main/components/browser-js)  ·  [Source](src/engine.rs)  ·  [Why Rust](#why-rust)  ·  [Try it](#try-it)  ·  [Contribute](CONTRIBUTING.md)  ·  [License](LICENSE)
 
 # JavaScript engine
 
 **Evaluate JavaScript and resolve modules.** The console can evaluate a snippet without opening a window. In Waypoint, the browser runtime adds the document and network APIs. The language engine uses Boa for parsing, bytecode execution, garbage collection and standard objects.
+
+## Why Rust
+
+**How can a script engine report more than a return value?**
+
+Waypoint embeds [Boa](THIRD-PARTY.md) and implements the surrounding host in Rust. The [engine](src/engine.rs) groups the context, loader and job queue together. It packages the result, console output, errors and job count in a `Report`.
+
+The host configures iteration, recursion and job budgets through `Limits`. Its [module loader](src/modules.rs) can resolve test modules without opening a browser window.
+
+### Why it matters
+
+A regression test can check both the value a script returned and the work it scheduled. Hard deadlines still need a separate process, and Boa uses garbage collection for JavaScript objects.
 
 ## Try it
 
@@ -18,10 +30,6 @@ The expression evaluates to 42. Next, run `cargo run --locked --bin waypoint-js 
 
 Run the library tests with `cargo test --locked --lib`.
 
-## Why Rust here
-
-Boa exposes a Rust API for embedding the interpreter. Waypoint can use it to supply module resolution, track jobs and convert failures into execution reports at the host boundary.
-
 ## Limits in 0.5.0
 
 The standalone console has no browser sandbox. Only run trusted examples. The console alone provides no live page DOM, and an engine test cannot establish compatibility with a complete website.
@@ -30,6 +38,14 @@ The standalone console has no browser sandbox. Only run trusted examples. The co
 
 Start with [`src/engine.rs`](src/engine.rs) and [`src/modules.rs`](src/modules.rs). The [original component guide](COMPONENT.md) preserves earlier examples and verification notes. Its references to bundled executables and previous version numbers describe the earlier distribution. This repository contains source.
 
-**AI-assisted development** · Waypoint used AI assistance for implementation, integration and documentation. This component is the `v0.5.0` snapshot of the matching folder in the browser repository.
+## Contributing
+
+Contributions are welcome. Add a trusted script that schedules a promise reaction. Assert the output order and report any difference between script and module execution.
+
+[Contribution guide](CONTRIBUTING.md) · [Report an issue](https://github.com/pramit-maity/waypoint-js/issues) · [License](LICENSE)
+
+**[Waypoint Community License 1.0](LICENSE)** · You can build, modify, contribute and share original Waypoint code for free with credit. Identify your changes and keep the license. Selling copies or including them in a paid product requires separate written permission. You may only claim authorship of your own work. This is a source-available license. Separate licenses continue to govern third-party material.
+
+See this component in the [Waypoint 0.5.0 source tree](https://github.com/pramit-maity/waypoint-browser/tree/main/components/browser-js).
 
 [← Desktop shell](https://github.com/pramit-maity/waypoint-shell)  ·  [All twelve components](https://github.com/pramit-maity/waypoint-browser#components)  ·  [Web runtime →](https://github.com/pramit-maity/waypoint-runtime)
