@@ -24,7 +24,7 @@ Extract the ZIP. Open the extracted `browser-js` folder in RSCode or File Explor
 
 The first command should print `PASS`. The expression should print `42`. The script logs the squares, a microtask message and `Total 30`. The module loads a JSON basket and a second module. It prints `Basket total 42` and its file URL. The last example uses all six repaired features and ends with `Cleaned up true`.
 
-The included executable is an unsigned x86-64 Windows console build. It was cross-compiled on Linux and has not been run on Windows. To check the file against the packaged digest, compare these two outputs.
+The included executable is an unsigned x86-64 Windows console build. It was cross-compiled on Linux. To check the file against the packaged digest, compare these two outputs.
 
 ```powershell
 (Get-FileHash .\waypoint-js.exe -Algorithm SHA256).Hash
