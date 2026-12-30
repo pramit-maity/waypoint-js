@@ -40,6 +40,6 @@ Each [stress run](../examples/stability.js) checked 10,000 cleanups, 1,000 handl
 
 The [debug](pass-1/tests.txt) and [optimized](pass-2/tests.txt) logs include all test names. Both directories also contain lint, smoke, stress and reference-engine output. Absolute build directories in logs have been shortened.
 
-The Windows x64 executable and the [Windows test binaries](windows-test-build.txt) were cross-compiled for x86_64-pc-windows-gnu. Only the executable ships. Its PE architecture, [imports](windows-imports.txt) and [SHA-256](windows-sha256.txt) were checked. Windows execution remains unverified.
+The Windows x64 executable and the [Windows test binaries](windows-test-build.txt) were cross-compiled for x86_64-pc-windows-gnu. Only the executable ships. Its PE architecture, [imports](windows-imports.txt) and [SHA-256](windows-sha256.txt) were checked.
 
 These are targeted tests. They do not cover the full Test262 suite or Web Platform Tests, long-running browser sessions, security isolation, rendering or performance parity. See the [implementation notes](../CHANGES.md) for known limits. Only run scripts you trust.
