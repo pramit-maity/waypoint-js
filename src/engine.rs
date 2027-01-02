@@ -146,6 +146,10 @@ impl Engine {
     }
 
     /// Binding point for trusted Rust hosts. The host owns the lifetime and thread.
+    /// Disable string-based code generation for this realm.
+    pub fn disable_string_compilation(&self) {
+        self.hooks.block_strings.set(true);
+    }
     pub fn context(&mut self) -> &mut Context {
         &mut self.ctx
     }

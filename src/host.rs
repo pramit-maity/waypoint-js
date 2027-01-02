@@ -156,11 +156,27 @@ pub(crate) fn install(ctx: &mut Context) -> JsResult<()> {
 
 #[derive(Default)]
 pub(crate) struct Hooks {
+    pub(crate) block_strings: Cell<bool>,
     rejected: RefCell<Vec<JsObject<Promise>>>,
     overflow: Cell<bool>,
 }
 
 impl HostHooks for Hooks {
+    fn ensure_can_compile_strings(
+        &self,
+        _: boa_engine::realm::Realm,
+        _: &[JsString],
+        _: &JsString,
+        _: bool,
+        _: &mut Context,
+    ) -> JsResult<()> {
+        if self.block_strings.get() {
+            return Err(JsNativeError::eval()
+                .with_message("Dynamic code disabled by document policy")
+                .into());
+        }
+        Ok(())
+    }
     fn promise_rejection_tracker(
         &self,
         promise: &JsObject<Promise>,

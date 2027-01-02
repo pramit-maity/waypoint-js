@@ -118,7 +118,7 @@ xsum = ["dep:xsum"]
 [lib]
 name = "boa_engine"
 crate-type = [
-    "cdylib",
+    # Waypoint links Boa into the runtime. A separate DLL can overflow PE export ordinals.
     "lib",
 ]
 path = "src/lib.rs"
